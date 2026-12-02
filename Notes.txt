@@ -253,8 +253,11 @@ const createNotesController =  async (req, res)=>{
         message: "Notes Created Successfully",
         data: newNotes,
     })
-    } catch (error) {
-        console.log("Error in creation", error)
+    } catch (error)  
+    {
+        return res.status(500).json({
+            message: "Internal server error"
+        })
     }
     
 
@@ -265,10 +268,11 @@ const createNotesController =  async (req, res)=>{
     // })
 }
 
-module.exports = createNotesController;
-
 app.js code -
 app.post("/create", createNotesController)
+
+
+*) New api for Postman - POST -> http://localhost:3000/notes/create
 
 -----------------------------------------------------------------------------------------------------------------------------------------------------
 Creating routes :- Her Feature ke liye ek route banta hain. jaise yaha notes feature ke liye bana gya hain.
@@ -298,8 +302,6 @@ const notesRoute = require("./routes/notes.route")
 // 7. path denge -> /notes ye 1 path hain jisme notesRoute naam ka page link hoo gya.
 app.use("/notes", notesRoute)
 
-*) New api for Postman - post /create -> http://localhost:3000/notes/create
-
 ***) app.js + route + controller === MVC folder structure
 
 -----------------------------------------------------------------------------------------------------------------------------------------------------
@@ -314,8 +316,10 @@ const getAllNotesController =  async (req, res)=>{
             message: "All notes fetched",
             data: allNotes,
         })
-    } catch (error) {
-        console.log("Error in get notes api", error)
+    } catch (error)    {
+        return res.status(500).json({
+            message: "Internal server error"
+        })
     }
 }
 
@@ -327,6 +331,8 @@ module.exports = {
 
 // 3. -> isse paile wala require hatado aur getAllNotesController per ctrl+space karke wapis require/import karo
 router.get("/allNotes", getAllNotesController)
+
+Postman url - GET http://localhost:3000/notes/
 
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -350,8 +356,11 @@ const getSingleController = async (req, res)=>{
             data: singleNote,
         })
 
-    } catch (error) {
-        console.log("Errors in Single note api", error)
+    } catch (error)   
+     {
+        return res.status(500).json({
+            message: "Internal server error"
+        })
     }
 }
 
@@ -360,4 +369,77 @@ const getSingleController = async (req, res)=>{
     getSingleController,
 };
 
-Postman url -> http://localhost:3000/notes/6b0efec925cf9e411a25ad8f
+Postman url -> GET http://localhost:3000/notes/6b0efec925cf9e411a25ad8f
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+put - Update ->
+// 1.
+// put - Update via put
+router.put("/:id", updateNotesController)
+
+// 2. 
+// put - Update
+const updateNotesController = async (req, res) => {
+  try {
+    let noteId = req.params.id;
+    let body = req.body;
+    let updatedNote = await notesModel.findByIdAndUpdate(noteId, body, {new:true}); // noteId - Dunamic id ke liye, body - Puri information isme he hain, new:true - Postman main updated karne ke baad output per updated value dikhati hain.
+
+    return res.status(200).json({
+      message: "Note updated successfully",
+      data: updatedNote,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      message: "Internal server error",
+    });
+  }
+};
+
+// 3.
+module.exports = {
+  createNotesController,
+  getAllNotesController,
+  getSingleController,
+  updateNotesController,
+};
+
+Postman url -> PUT http://localhost:3000/notes/6b0efeb425cf9e411a25ad8e
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+delete - Delete 
+
+// 1. 
+// delete - Delete 
+router.delete("/:id", deleteNotesController)
+
+// 2. 
+// delete - Delete 
+const deleteNotesController = async (req, res)=>{
+   try {
+     let notesId = req.params.id
+
+    let deletedNotes = await notesModel.findByIdAndDelete(notesId)
+
+    return res.status(200).json({
+        message: "Note Deleted Successfully",
+        // data: deletedNotes,
+    })
+   } catch (error) {
+    return res.status(500).json({
+        message: "Internal server error",
+    })
+   }
+}
+
+// 3.
+module.exports = {
+  createNotesController,
+  getAllNotesController,
+  getSingleController,
+  updateNotesController,
+  deleteNotesController,
+};
+
+Postman url -> DELETE http://localhost:3000/notes/6b0efee825cf9e411a25ad90
