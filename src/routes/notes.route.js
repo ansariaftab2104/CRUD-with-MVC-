@@ -1,6 +1,6 @@
 // 1. express require 
 const express = require("express");
-const { createNotesController, getAllNotesController, getSingleController, updateNotesController, deleteNotesController } = require("../controllers/notes.controller");
+const { createNotesController, getAllNotesController, getSingleController, updateNotesController, deleteNotesController, updateSingleEntityNotesController } = require("../controllers/notes.controller");
 
 
 // 2. Creating Router
@@ -18,6 +18,9 @@ router.get("/:id", getSingleController)
 
 // put - Update via put
 router.put("/:id", updateNotesController)
+
+// patch - Update via patch -> update single entity 
+router.patch("/:id/singleEntity", updateSingleEntityNotesController)
 
 // delete - Delete 
 router.delete("/:id", deleteNotesController)

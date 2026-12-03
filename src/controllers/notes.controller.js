@@ -78,6 +78,26 @@ const updateNotesController = async (req, res) => {
   }
 };
 
+// patch - Update via patch -> update single entity 
+const updateSingleEntityNotesController = async (req, res)=>{
+  try {
+    let noteId = req.params.id
+    let body = req.body
+
+    let updatedNote = await notesModel.findByIdAndUpdate(noteId, body)
+
+    return res.status(200).json({
+      message: "Note update successfully",
+      data: updatedNote,
+    })
+
+  } catch (error) {
+    return res.status(500).json({
+      message: "Internal server Error",
+    })
+  }
+}
+
 // delete - Delete 
 const deleteNotesController = async (req, res)=>{
    try {
@@ -101,5 +121,6 @@ module.exports = {
   getAllNotesController,
   getSingleController,
   updateNotesController,
+  updateSingleEntityNotesController,
   deleteNotesController,
 };
