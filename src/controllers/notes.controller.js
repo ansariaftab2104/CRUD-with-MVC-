@@ -84,7 +84,7 @@ const updateSingleEntityNotesController = async (req, res)=>{
     let noteId = req.params.id
     let body = req.body
 
-    let updatedNote = await notesModel.findByIdAndUpdate(noteId, body)
+    let updatedNote = await notesModel.findByIdAndUpdate(noteId, body, {new: true})
 
     return res.status(200).json({
       message: "Note update successfully",
